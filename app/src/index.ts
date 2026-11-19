@@ -17,7 +17,7 @@ import {Model} from "./layout/Model";
 import {loadDesktopHostConnection, onGetConfig} from "./boot/onGetConfig";
 import {exitAfterSettingsReset} from "./config/setting/reset";
 import {initBlockPopover} from "./block/popover";
-import {applyCloudUserState, onSetaccount} from "./config/tabs/accountUi";
+import {applyCloudUserState} from "./config/tabs/accountUi";
 import {restorePendingBuiltinAIRequests} from "./ai/builtinPending";
 import {addScript} from "./protyle/util/addScript";
 import {ensureLute} from "./protyle/util/lute";
@@ -385,7 +385,6 @@ export class App {
                         // 加载遮罩移除后再显示主窗口，避免原生窗口按钮出现在启动界面上。
                         ipcRenderer.send(Constants.SIYUAN_READY_TO_SHOW, window.siyuan.config.appearance.closeButtonBehavior === 1);
                         /// #endif
-                        onSetaccount();
                         setTitle("", true);
                         initMessage();
                         /// #if BROWSER && !MOBILE
